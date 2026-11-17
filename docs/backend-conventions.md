@@ -125,8 +125,8 @@ Database schemas, migrations, and database administration scripts live in `packa
 
 ### AiService (`apps/api/src/lib/ai.service.ts`)
 Injectable service providing multi-provider AI text and image generation:
-- **Image Generation**: Cloudflare AI (`@cf/stabilityai/stable-diffusion-xl-base-1.0`).
-- **Text Generation (Cloudflare)**: Cloudflare Workers AI for JSON and prompt completions (`@cf/meta/llama-3.1-8b-instruct`).
+- **Image Generation**: Cloudflare AI (`@cf/black-forest-labs/flux-2-klein-9b`).
+- **Text Generation (Cloudflare)**: Cloudflare Workers AI for JSON and prompt completions (`@cf/google/gemma-4-26b-a4b-it`).
 - **Text Generation (AWS Bedrock)**: AWS Bedrock runtime (`@aws-sdk/client-bedrock-runtime`) using `ConverseCommand` with model `us.amazon.nova-2-lite-v1:0` for high-quality game clues.
 
 ### IgdbService (`apps/api/src/lib/igdb.service.ts`)

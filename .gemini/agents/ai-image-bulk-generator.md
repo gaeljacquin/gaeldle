@@ -131,7 +131,7 @@ The script must:
    ```
 5. **Call Cloudflare AI** — same as `AiService.generateImage` in `apps/api/src/lib/ai.service.ts`:
    ```typescript
-   const model = '@cf/stabilityai/stable-diffusion-xl-base-1.0';
+   const model = '@cf/black-forest-labs/flux-2-klein-9b';
    const url = `https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCOUNT_ID}/ai/run/${model}`;
    const response = await fetch(url, {
      method: 'POST',

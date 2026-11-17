@@ -11,8 +11,8 @@ export const AI_PROVIDERS = {
     {
       id: 'cloudflare',
       label: 'Cloudflare Workers AI',
-      imageModel: '@cf/stabilityai/stable-diffusion-xl-base-1.0',
-      clueModel: '@cf/meta/llama-3.1-8b-instruct',
+      imageModel: '@cf/black-forest-labs/flux-2-klein-9b',
+      clueModel: '@cf/google/gemma-4-26b-a4b-it',
     },
     {
       id: 'nova-2-lite-v1',

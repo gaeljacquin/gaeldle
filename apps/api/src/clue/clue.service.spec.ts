@@ -119,7 +119,7 @@ describe('ClueService', () => {
           clue: expect.objectContaining({
             clue: 'A mystery monster hunter clue from object format.',
             provider: 'cloudflare',
-            model: '@cf/meta/llama-3.1-8b-instruct',
+            model: '@cf/google/gemma-4-26b-a4b-it',
           }),
         }),
       );
@@ -128,7 +128,7 @@ describe('ClueService', () => {
       expect(mockGamesService.refreshAllGamesView).toHaveBeenCalledWith(true);
 
       expect(mockAiService.generateText).toHaveBeenCalledWith(
-        '@cf/meta/llama-3.1-8b-instruct',
+        '@cf/google/gemma-4-26b-a4b-it',
         [
           expect.objectContaining({
             role: 'system',
@@ -221,7 +221,7 @@ describe('ClueService', () => {
           clue: 'Restored clue text',
           prompt: 'Restored prompt',
           provider: 'cloudflare',
-          model: '@cf/meta/llama-3.1-8b-instruct',
+          model: '@cf/google/gemma-4-26b-a4b-it',
         },
       ] as never);
 
@@ -259,7 +259,7 @@ describe('ClueService', () => {
           clue: 'A clue to delete',
           prompt: 'A prompt to delete',
           provider: 'cloudflare',
-          model: '@cf/meta/llama-3.1-8b-instruct',
+          model: '@cf/google/gemma-4-26b-a4b-it',
           createdAt: '2026-01-01T00:00:00.000Z',
         },
       };
@@ -271,7 +271,7 @@ describe('ClueService', () => {
           clue: 'A clue to delete',
           prompt: 'A prompt to delete',
           provider: 'cloudflare',
-          model: '@cf/meta/llama-3.1-8b-instruct',
+          model: '@cf/google/gemma-4-26b-a4b-it',
         },
       ] as never);
 
@@ -303,7 +303,7 @@ describe('ClueService', () => {
         clue: 'Current clue',
         prompt: 'Current prompt',
         provider: 'cloudflare',
-        model: '@cf/meta/llama-3.1-8b-instruct',
+        model: '@cf/google/gemma-4-26b-a4b-it',
         createdAt: '2026-01-01T00:00:00.000Z',
       };
       mockGamesService.getGameByIgdbId.mockResolvedValue({
@@ -322,7 +322,7 @@ describe('ClueService', () => {
           clue: 'Archived clue',
           prompt: 'Archived prompt',
           provider: 'cloudflare',
-          model: '@cf/meta/llama-3.1-8b-instruct',
+          model: '@cf/google/gemma-4-26b-a4b-it',
         },
       ] as never);
 
@@ -338,7 +338,7 @@ describe('ClueService', () => {
         clue: 'Current clue',
         prompt: 'Current prompt',
         provider: 'cloudflare',
-        model: '@cf/meta/llama-3.1-8b-instruct',
+        model: '@cf/google/gemma-4-26b-a4b-it',
       };
       const historyEntry = { id: 123, igdbId: 1942, gameId: 1, ...activeClue };
       mockDb.limit.mockResolvedValue([historyEntry] as never);

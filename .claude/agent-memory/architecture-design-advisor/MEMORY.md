@@ -164,7 +164,7 @@ Gaeldle: Turborepo monorepo. NestJS API (`apps/api`, port 8080) + Next.js 16 App
 
 ## AiService Multi-Provider Architecture (apps/api/src/lib/ai.service.ts)
 
-- **Image generation**: Cloudflare AI (`@cf/stabilityai/stable-diffusion-xl-base-1.0`) — used by Image Gen mode.
+- **Image generation**: Cloudflare AI (`@cf/black-forest-labs/flux-2-klein-9b`) — used by Image Gen mode.
 - **Text generation (Cloudflare)**: Cloudflare Workers AI — general JSON / prompt completions.
 - **Text generation (AWS Bedrock)**: `@aws-sdk/client-bedrock-runtime` using `ConverseCommand` — used for Clue mode (high-quality game clues). Provider selected at call time via `provider` param.
 
@@ -172,4 +172,3 @@ Gaeldle: Turborepo monorepo. NestJS API (`apps/api`, port 8080) + Next.js 16 App
 
 - `collections` column added (alongside `franchises`) — stores IGDB collection memberships as JSON array.
 - Franchise/Series badges in guess history: `franchises` → Franchise badge (indigo), `collections` → Series badge (cyan).
-

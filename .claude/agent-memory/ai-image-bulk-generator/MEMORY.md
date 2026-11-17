@@ -18,7 +18,7 @@
 
 ### AI Image Generation Pipeline
 
-1. **Cloudflare AI**: Stable Diffusion XL model at `@cf/stabilityai/stable-diffusion-xl-base-1.0`
+1. **Cloudflare AI**: Stable Diffusion XL model at `@cf/black-forest-labs/flux-2-klein-9b`
 2. **Image optimization**: Sharp library (JPEG format, quality 85)
 3. **Storage**: Cloudflare R2 via S3 SDK
 4. **Directory structure**: Images stored under `res/` directory with format `res/{igdbId}_{timestamp}.jpg`

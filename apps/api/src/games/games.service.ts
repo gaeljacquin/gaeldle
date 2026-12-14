@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import { DatabaseService } from '@/db/database.service';
 import {
   games,
+  GAME_STOREFRONTS,
   type Game,
   gameObject,
   type SyncOperation,
@@ -49,6 +50,146 @@ export class GamesService {
       .limit(1);
 
     return game || null;
+  }
+
+  async searchIgdbGames(searchText: string) {
+    const candidates = await this.igdbService.searchGamesByName(searchText);
+
+    if (candidates.length === 0) {
+      return [];
+    }
+
+    const existing = await this.databaseService.db
+      .select({
+        igdbId: games.igdbId,
+        steam: games.steam,
+        epic: games.epic,
+        gog: games.gog,
+        nintendo: games.nintendo,
+        amazon: games.amazon,
+        xbox: games.xbox,
+        steamDemo: games.steamDemo,
+        epicDemo: games.epicDemo,
+        nintendoDemo: games.nintendoDemo,
+      })
+      .from(games)
+      .where(
+        inArray(
+          games.igdbId,
+          candidates.map((candidate) => candidate.id),
+        ),
+      );
+    const existingById = new Map(existing.map((game) => [game.igdbId, game]));
+
+    return candidates.map((candidate) => {
+      const game = existingById.get(candidate.id);
+      const storefronts = game
+        ? [
+            game.steam && 'steam',
+            game.epic && 'epic',
+            game.gog && 'gog',
+            game.nintendo && 'nintendo',
+            game.amazon && 'amazon',
+            game.xbox && 'xbox',
+          ].filter((storefront): storefront is string => Boolean(storefront))
+        : [];
+
+      return {
+        igdbId: candidate.id,
+        name: candidate.name,
+        firstReleaseDate: candidate.first_release_date ?? null,
+        platforms:
+          candidate.platforms?.flatMap((platform) =>
+            platform.name ? [platform.name] : [],
+          ) ?? [],
+        inCatalogue: Boolean(game),
+        storefronts,
+      };
+    });
+  }
+
+  async addGameToLibraryFromChat(
+    igdbId: number,
+    storefronts: string[],
+    demoStorefronts: string[],
+    actorId: string,
+  ) {
+    if (
+      storefronts.length === 0 ||
+      storefronts.some(
+        (storefront) => !GAME_STOREFRONTS.some(({ id }) => id === storefront),
+      )
+    ) {
+      throw new Error('Choose at least one supported storefront.');
+    }
+
+    if (
+      demoStorefronts.some(
+        (storefront) =>
+          !GAME_STOREFRONTS.some(
+            ({ id, demoField }) => id === storefront && demoField,
+          ) || !storefronts.includes(storefront),
+      )
+    ) {
+      throw new Error(
+        'Demo storefronts must be selected storefronts with demo support.',
+      );
+    }
+
+    let game = await this.getGameByIgdbId(igdbId);
+    const alreadyInCatalogue = Boolean(game);
+
+    if (!game) {
+      const synced = await this.syncGameByIgdbId(igdbId, false, actorId);
+
+      game = synced?.game ?? null;
+    }
+
+    if (!game) {
+      throw new Error('Game not found on IGDB.');
+    }
+
+    const updates: Partial<GameInsert> = {};
+    const addedStorefronts: string[] = [];
+    const addedDemoStorefronts: string[] = [];
+
+    for (const storefrontId of storefronts) {
+      const storefront = GAME_STOREFRONTS.find(({ id }) => id === storefrontId);
+
+      if (!storefront || game[storefront.id]) {
+        continue;
+      }
+
+      updates[storefront.id] = true;
+      addedStorefronts.push(storefront.id);
+    }
+
+    for (const storefrontId of demoStorefronts) {
+      const storefront = GAME_STOREFRONTS.find(({ id }) => id === storefrontId);
+      const demoField = storefront?.demoField;
+
+      if (!demoField) {
+        continue;
+      }
+
+      if (!game[demoField]) {
+        updates[demoField] = true;
+        addedDemoStorefronts.push(storefrontId);
+      }
+    }
+
+    const updatedGame =
+      Object.keys(updates).length > 0
+        ? await this.updateGame(game.id, updates)
+        : game;
+
+    return {
+      igdbId,
+      name: updatedGame?.name ?? game.name,
+      addedStorefronts,
+      addedDemoStorefronts,
+      alreadyInCatalogue,
+    };
   }
 
   async getGamesByFilter(

@@ -66,6 +66,38 @@ export class IgdbService {
     return (await response.json()) as IgdbGame[];
   }
 
+  async searchGamesByName(searchText: string, limit = 6): Promise<IgdbGame[]> {
+    const queryText = searchText.trim().replace(/[\\";]/g, ' ');
+
+    if (queryText.length < 2) {
+      return [];
+    }
+
+    const token = await this.getAccessToken();
+    const query = `
+      search "${queryText}";
+      fields id, name, first_release_date, cover.url, platforms.name;
+      limit ${Math.min(Math.max(limit, 1), 10)};
+    `;
+
+    const response = await fetchWithTimeout('https://api.igdb.com/v4/games', {
+      method: 'POST',
+      headers: {
+        'Client-ID': this.twitchClientId,
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'text/plain',
+      },
+      body: query,
+      timeout: 15000,
+    });
+
+    if (!response.ok) {
+      throw new Error(`IGDB API error: ${response.statusText}`);
+    }
+
+    return (await response.json()) as IgdbGame[];
+  }
+
   async discoverCandidates(limit = 20): Promise<IgdbGame[]> {
     const token = await this.getAccessToken();
     const query = `

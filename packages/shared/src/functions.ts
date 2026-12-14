@@ -1,3 +1,7 @@
+export function asNonEmptyTuple<T>(values: readonly T[]): [T, ...T[]] {
+  return values as [T, ...T[]];
+}
+
 export function timelineFormatDate(timestamp: number | null): string {
   if (!timestamp) {
     return '????-??-??'; // used to return 'Unknown' in the timeline dev toggle

@@ -1102,6 +1102,64 @@
           "sample"
         ]
       }
+    },
+    "/api/chat": {
+      "get": {
+        "operationId": "ChatRouter_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List the current user’s saved chats",
+        "tags": [
+          "chat"
+        ]
+      },
+      "post": {
+        "operationId": "ChatRouter_create",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a saved chat",
+        "tags": [
+          "chat"
+        ]
+      }
+    },
+    "/api/chat/{chatId}": {
+      "get": {
+        "operationId": "ChatRouter_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Get a saved chat owned by the current user",
+        "tags": [
+          "chat"
+        ]
+      }
+    },
+    "/api/chat/messages": {
+      "post": {
+        "operationId": "ChatRouter_sendMessage",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Send a message and stream an AI reply",
+        "tags": [
+          "chat"
+        ]
+      }
     }
   },
   "info": {

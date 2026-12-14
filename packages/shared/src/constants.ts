@@ -32,6 +32,17 @@ type ImageAiProviderConfig = Extract<AiProviderConfig, { imageModel: string }>;
 
 export type ImageAiProvider = ImageAiProviderConfig['id'];
 
+export const LIBRARY_STOREFRONTS = [
+  { id: 'steam', label: 'Steam' },
+  { id: 'epic', label: 'Epic' },
+  { id: 'gog', label: 'GOG' },
+  { id: 'nintendo', label: 'Nintendo' },
+  { id: 'amazon', label: 'Amazon' },
+  { id: 'xbox', label: 'XBOX' },
+] as const;
+
+export type LibraryStorefront = (typeof LIBRARY_STOREFRONTS)[number]['id'];
+
 export const IMAGE_AI_PROVIDERS = AI_PROVIDERS.options.filter(
   (provider): provider is ImageAiProviderConfig =>
     typeof provider.imageModel === 'string',

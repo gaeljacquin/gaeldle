@@ -13,7 +13,11 @@ import {
 } from 'drizzle-orm/pg-core';
 import { createSelectSchema, createInsertSchema } from 'drizzle-zod';
 import { z } from 'zod';
-import { DotPaths } from '@workspace/shared';
+import {
+  DotPaths,
+  LIBRARY_STOREFRONTS,
+  type LibraryStorefront,
+} from '@workspace/shared';
 
 export const SyncOperationSchema = z.enum(['created', 'updated']);
 
@@ -217,6 +221,18 @@ export const GameUpdateInputSchema = GameInsertSchema.omit(
 ).partial();
 
 export type GameInsert = InferInsertModel<typeof games>;
+
+type GameDemoField = `${LibraryStorefront}Demo` & keyof GameInsert;
+
+export const GAME_STOREFRONTS = LIBRARY_STOREFRONTS.map(({ id, label }) => {
+  const demoField = `${id}Demo`;
+
+  return {
+    id,
+    label,
+    demoField: demoField in games ? (demoField as GameDemoField) : null,
+  };
+});
 
 export type Game = typeof allGames.$inferSelect;
 

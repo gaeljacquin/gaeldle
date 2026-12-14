@@ -9,6 +9,7 @@ import { GamesModule } from '@/games/games.module';
 import { HealthModule } from '@/health/health.module';
 import { DiscoverModule } from '@/discover/discover.module';
 import { SampleModule } from '@/sample/sample.module';
+import { ChatModule } from '@/chat/chat.module';
 
 const appEnv = (
   process.env.APP_ENV ||
@@ -34,6 +35,7 @@ const envFilePath = [
     HealthModule,
     DiscoverModule,
     SampleModule,
+    ChatModule,
   ],
   controllers: [AppController],
   providers: [AppService, S3Service],

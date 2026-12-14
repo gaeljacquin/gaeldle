@@ -19,26 +19,23 @@ import {
   IconPlayerPlay,
   IconLibrary,
   IconHeart,
+  IconMessageCircle,
 } from '@tabler/icons-react';
 import { cn } from '@workspace/ui/lib/utils';
 import { appInfo } from '@/lib/app-info';
 import { Separator } from '@workspace/ui/separator';
 import { gameModesQueryOptions } from '@/lib/services/game-mode.service';
 import { GameModePlus } from '@workspace/db';
+import { LIBRARY_STOREFRONTS } from '@workspace/shared';
 
 interface SidebarNavItem {
   label: string;
   href: string;
 }
 
-const LIBRARY_ITEMS: SidebarNavItem[] = [
-  { label: 'Steam', href: '/dashboard/library/steam' },
-  { label: 'Epic', href: '/dashboard/library/epic' },
-  { label: 'GOG', href: '/dashboard/library/gog' },
-  { label: 'Nintendo', href: '/dashboard/library/nintendo' },
-  { label: 'Amazon', href: '/dashboard/library/amazon' },
-  { label: 'XBOX', href: '/dashboard/library/xbox' },
-];
+const LIBRARY_ITEMS: SidebarNavItem[] = LIBRARY_STOREFRONTS.map(
+  ({ id, label }) => ({ label, href: `/dashboard/library/${id}` }),
+);
 
 const WISHLIST_ITEMS: SidebarNavItem[] = [
   { label: 'Steam', href: '/dashboard/wishlist/steam' },
@@ -398,6 +395,14 @@ export function Sidebar() {
           label="Dashboard"
           isCollapsed={isCollapsed}
           isActive={pathname === '/dashboard'}
+        />
+
+        <SidebarLink
+          href="/dashboard/chat"
+          icon={IconMessageCircle}
+          label="Chat"
+          isCollapsed={isCollapsed}
+          isActive={pathname === '/dashboard/chat'}
         />
 
         <SidebarMenuSection

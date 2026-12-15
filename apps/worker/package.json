@@ -9,16 +9,16 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@nestjs/common": "^11.2.9",
-    "@nestjs/core": "^11.2.9",
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
     "@workspace/queue": "workspace:*",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
-    "typescript": "^5.7.3"
+    "typescript": "^5.9.3"
   }
 }
